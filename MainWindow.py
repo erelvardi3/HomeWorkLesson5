@@ -70,7 +70,7 @@ class MainWindow(QMainWindow):
         conductivity_label.setAlignment(Qt.AlignmentFlag.AlignHCenter)
         self.conductivity_display = QLabel("0.00", conductivity_panel)
         self.conductivity_display.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.conductivity_display.setFixedSize(90, 32)
+        self.conductivity_display.setFixedSize(140, 32)
         self.conductivity_display.setStyleSheet(
             "QLabel { border: 1px solid #555; padding: 4px; }"
         )
@@ -171,7 +171,7 @@ class MainWindow(QMainWindow):
             display_label = QLabel(label_text, panel)
             display = QLabel("0.00", panel)
             display.setAlignment(Qt.AlignmentFlag.AlignCenter)
-            display.setFixedSize(90, 32)
+            display.setFixedSize(140, 32)
             display.setStyleSheet(box_style)
             row.addWidget(display_label)
             row.addWidget(display)
@@ -182,13 +182,13 @@ class MainWindow(QMainWindow):
 
 
     def set_initial_values(self, mass, heat_capacity, temperature, conductivity):
-        self.mass_display.setText(f"{mass:.2f}")
-        self.heat_capacity_display.setText(f"{heat_capacity:.2f}")
+        self.mass_display.setText(f"{mass:.2f} kg")
+        self.heat_capacity_display.setText(f"{heat_capacity:.2f} J/(kg·°C)")
         self.temperature_slider.setValue(int(temperature))
-        self.second_mass_display.setText(f"{mass:.2f}")
-        self.second_heat_capacity_display.setText(f"{heat_capacity:.2f}")
+        self.second_mass_display.setText(f"{mass:.2f} kg")
+        self.second_heat_capacity_display.setText(f"{heat_capacity:.2f} J/(kg·°C)")
         self.second_temperature_slider.setValue(int(temperature))
-        self.conductivity_display.setText(f"{conductivity:.2f}")
+        self.conductivity_display.setText(f"{conductivity:.2f} W/(m·K)")
 
     def update_body_color(self, value):
         ratio = value / 200
@@ -200,7 +200,7 @@ class MainWindow(QMainWindow):
 
 
     def update_numeric_display(self, value):
-        self.numeric_display.setText(f"{value:.2f}")
+        self.numeric_display.setText(f"{value:.2f} °C")
 
 
     def update_second_body_color(self, value):
@@ -213,7 +213,7 @@ class MainWindow(QMainWindow):
 
 
     def update_second_numeric_display(self, value):
-        self.second_numeric_display.setText(f"{value:.2f}")    
+        self.second_numeric_display.setText(f"{value:.2f} °C")
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
