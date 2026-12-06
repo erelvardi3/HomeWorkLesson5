@@ -94,6 +94,8 @@ class MainWindow(QMainWindow):
         )
         self.second_temperature_slider.setRange(0, 200)
         self.second_temperature_slider.setValue(0)
+        self.second_temperature_slider.valueChanged.connect(self.update_second_body_color)
+        self.second_temperature_slider.valueChanged.connect(self.update_second_numeric_display)
         second_temperature_layout.addWidget(second_temperature_label)
         second_temperature_layout.addWidget(
             self.second_temperature_slider,
@@ -140,8 +142,22 @@ class MainWindow(QMainWindow):
             f"padding: 16px; background-color: rgb({red}, 0, 0); color: #ffffff; }}"
         )
 
+
     def update_numeric_display(self, value):
         self.numeric_display.setText(f"{value:.2f}")
+
+
+    def update_second_body_color(self, value):
+        ratio = value / 200
+        red = int(255 * ratio)
+        self.second_body_card.setStyleSheet(
+            f"QLabel {{ border: 2px solid #555; border-radius: 6px; "
+            f"padding: 16px; background-color: rgb({red}, 0, 0); color: #ffffff; }}"
+        )
+
+
+    def update_second_numeric_display(self, value):
+        self.second_numeric_display.setText(f"{value:.2f}")    
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
