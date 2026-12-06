@@ -1,5 +1,6 @@
 import sys
 from pathlib import Path
+from About import About
 
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import (
@@ -23,6 +24,7 @@ class MainWindow(QMainWindow):
         super().__init__()
 
         self.graph_window = GraphWindow(self)
+        self.about_window = None
 
         self.counter = 0
         self.time_list = []
@@ -131,6 +133,13 @@ class MainWindow(QMainWindow):
             self.open_graph_window_button, alignment=Qt.AlignmentFlag.AlignHCenter
         )
 
+        self.about_button = QPushButton("About", body_area)
+        self.about_button.setObjectName("aboutButton")
+        self.about_button.clicked.connect(self.open_about_window)
+        body_area_layout.addWidget(
+            self.about_button, alignment=Qt.AlignmentFlag.AlignHCenter
+        )
+
         temperature_panel = QWidget(central_widget)
         temperature_layout = QVBoxLayout(temperature_panel)
         temperature_label = QLabel("Temperature", temperature_panel)
@@ -222,6 +231,15 @@ class MainWindow(QMainWindow):
         self.graph_window.show()
         self.graph_window.raise_()
         self.graph_window.activateWindow()
+
+
+    def open_about_window(self):
+        if self.about_window is None:
+            self.about_window = About()
+        self.about_window.show()
+        self.about_window.raise_()
+        self.about_window.activateWindow()
+
 
     def update_toggle_button_text(self, checked):
         if checked:
