@@ -148,6 +148,8 @@ class MainWindow(QMainWindow):
         main_layout.addWidget(second_temperature_panel)
         self.setCentralWidget(central_widget)
 
+        self.set_initial_values(mass = 10.0, heat_capacity = 0.4, temperature = 0.0, conductivity = 1.0)
+
         initial_value = self.temperature_slider.value()
         self.update_body_color(initial_value)
         self.update_numeric_display(initial_value)
@@ -177,6 +179,16 @@ class MainWindow(QMainWindow):
             displays.append(display)
 
         return panel, displays[0], displays[1], displays[2]
+
+
+    def set_initial_values(self, mass, heat_capacity, temperature, conductivity):
+        self.mass_display.setText(f"{mass:.2f}")
+        self.heat_capacity_display.setText(f"{heat_capacity:.2f}")
+        self.temperature_slider.setValue(int(temperature))
+        self.second_mass_display.setText(f"{mass:.2f}")
+        self.second_heat_capacity_display.setText(f"{heat_capacity:.2f}")
+        self.second_temperature_slider.setValue(int(temperature))
+        self.conductivity_display.setText(f"{conductivity:.2f}")
 
     def update_body_color(self, value):
         ratio = value / 200
