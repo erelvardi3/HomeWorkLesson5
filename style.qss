@@ -8,6 +8,48 @@ QWidget {
     font-size: 10pt;
 }
 
+QWidget#plotArea {
+    background-color: #ffffff;
+    border: 1px solid #aeb8c2;
+    border-radius: 6px;
+}
+
+QComboBox#bodySelector {
+    background-color: #ffffff;
+    border: 1px solid #aeb8c2;
+    border-radius: 4px;
+    min-width: 100px;
+    padding: 7px 10px;
+}
+
+QComboBox#bodySelector::drop-down {
+    border-left: 1px solid #aeb8c2;
+    width: 24px;
+}
+
+QComboBox#bodySelector::down-arrow {
+    image: url(down-arrow.svg);
+    height: 6px;
+    width: 10px;
+}
+
+QPushButton#plotTemperatureButton,
+QPushButton#clearAllButton,
+QPushButton#exportCsvButton {
+    background-color: #2f80bd;
+    border: 1px solid #246a9e;
+    border-radius: 5px;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 7px 14px;
+}
+
+QPushButton#plotTemperatureButton:hover,
+QPushButton#clearAllButton:hover,
+QPushButton#exportCsvButton:hover {
+    background-color: #246a9e;
+}
+
 QLabel#bodyCard,
 QLabel#secondBodyCard {
     border: 2px solid #45515b;
