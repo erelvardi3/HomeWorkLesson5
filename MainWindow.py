@@ -216,9 +216,29 @@ class MainWindow(QMainWindow):
         else:
             self.toggle_button.setText("Start")
             self.timer.stop()
-            
+
 
     def on_timer_tick(self):
+        if self.body1 is None or self.body2 is None:
+            return
+
+        conductivity = float(self.conductivity_display.text().split()[0])
+
+        i1 = conductivity * (self.body2.temperature - self.body1.temperature)
+        i2 = conductivity * (self.body1.temperature - self.body2.temperature)
+
+        q1 = i1 * self.dt
+        q2 = i2 * self.dt
+
+        t1 = self.body1.add_heat(q1)
+        t2 = self.body2.add_heat(q2)
+
+        self.temperature_slider.setValue(int(t1))
+        self.update_numeric_display(t1)
+
+        self.second_temperature_slider.setValue(int(t2))
+        self.update_second_numeric_display(t2)
+        
         current_temperature = self.temperature_slider.value()
         next_temperature = min(self.temperature_slider.maximum(), current_temperature + 1)
         self.temperature_slider.setValue(next_temperature)
