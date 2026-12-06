@@ -16,12 +16,14 @@ from PySide6.QtWidgets import (
 )
 
 from Body import Body
-
+from GraphWindow import GraphWindow
 
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
 
+        self.graph_window = GraphWindow(self)
+        
         self.body1 = None
         self.body2 = None
         self.dt = 0.01
@@ -117,6 +119,13 @@ class MainWindow(QMainWindow):
         display_row.addWidget(second_display_panel, 1)
         body_area_layout.addLayout(display_row)
 
+        self.open_graph_window_button = QPushButton("Open Graph Window", body_area)
+        self.open_graph_window_button.setObjectName("openGraphWindowButton")
+        self.open_graph_window_button.clicked.connect(self.open_graph_window)
+        body_area_layout.addWidget(
+            self.open_graph_window_button, alignment=Qt.AlignmentFlag.AlignHCenter
+        )
+
         temperature_panel = QWidget(central_widget)
         temperature_layout = QVBoxLayout(temperature_panel)
         temperature_label = QLabel("Temperature", temperature_panel)
@@ -204,6 +213,11 @@ class MainWindow(QMainWindow):
         self.second_temperature_slider.setValue(int(temperature))
         self.conductivity_display.setText(f"{conductivity:.2f} W/(m·K)")
 
+    def open_graph_window(self):
+        self.graph_window.show()
+        self.graph_window.raise_()
+        self.graph_window.activateWindow()
+
     def update_toggle_button_text(self, checked):
         if checked:
             self.toggle_button.setText("Stop")
@@ -238,10 +252,7 @@ class MainWindow(QMainWindow):
 
         self.second_temperature_slider.setValue(int(t2))
         self.update_second_numeric_display(t2)
-        
-        current_temperature = self.temperature_slider.value()
-        next_temperature = min(self.temperature_slider.maximum(), current_temperature + 1)
-        self.temperature_slider.setValue(next_temperature)
+
 
     def update_body_color(self, value):
         ratio = value / 200

@@ -92,8 +92,9 @@ class CosinePlotArea(QWidget):
 
 
 class GraphWindow(QMainWindow):
-    def __init__(self):
+    def __init__(self, main_window=None):
         super().__init__()
+        self.main_window = main_window
         self.setWindowTitle("Temperature Graph")
         self.resize(900, 600)
 

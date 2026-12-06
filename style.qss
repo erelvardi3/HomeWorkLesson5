@@ -35,7 +35,8 @@ QComboBox#bodySelector::down-arrow {
 
 QPushButton#plotTemperatureButton,
 QPushButton#clearAllButton,
-QPushButton#exportCsvButton {
+QPushButton#exportCsvButton,
+QPushButton#openGraphWindowButton {
     background-color: #2f80bd;
     border: 1px solid #246a9e;
     border-radius: 5px;
@@ -46,7 +47,8 @@ QPushButton#exportCsvButton {
 
 QPushButton#plotTemperatureButton:hover,
 QPushButton#clearAllButton:hover,
-QPushButton#exportCsvButton:hover {
+QPushButton#exportCsvButton:hover,
+QPushButton#openGraphWindowButton:hover {
     background-color: #246a9e;
 }
 
