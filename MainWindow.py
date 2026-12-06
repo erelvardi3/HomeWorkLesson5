@@ -260,6 +260,7 @@ class MainWindow(QMainWindow):
         self.body1_temperatures.append(t1)
         self.body2_temperatures.append(t2)
         self.counter += 1
+        self.time_list.append(self.counter * self.dt)
 
         self.temperature_slider.setValue(int(t1))
         self.update_numeric_display(t1)
