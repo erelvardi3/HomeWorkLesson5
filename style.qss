@@ -35,6 +35,25 @@ QFrame#conductor {
     border-radius: 6px;
 }
 
+QPushButton#startStopButton {
+    background-color: #2f80bd;
+    border: 1px solid #246a9e;
+    border-radius: 5px;
+    color: #ffffff;
+    font-weight: 600;
+    min-width: 90px;
+    padding: 7px 14px;
+}
+
+QPushButton#startStopButton:hover {
+    background-color: #246a9e;
+}
+
+QPushButton#startStopButton:checked {
+    background-color: #45515b;
+    border-color: #36414a;
+}
+
 QSlider::groove:vertical {
     background-color: #d7dfe7;
     border-radius: 5px;

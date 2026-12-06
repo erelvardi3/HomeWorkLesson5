@@ -1,7 +1,7 @@
 import sys
 from pathlib import Path
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import (
     QApplication,
     QFrame,
@@ -9,6 +9,7 @@ from PySide6.QtWidgets import (
     QHBoxLayout,
     QLabel,
     QMainWindow,
+    QPushButton,
     QSlider,
     QVBoxLayout,
     QWidget,
@@ -77,6 +78,16 @@ class MainWindow(QMainWindow):
         )
         conductor_layout.addWidget(
             conductor, 1, 0, alignment=Qt.AlignmentFlag.AlignHCenter
+        )
+        self.toggle_button = QPushButton("Start", conductor_panel)
+        self.toggle_button.setObjectName("startStopButton")
+        self.toggle_button.setCheckable(True)
+        self.toggle_button.toggled.connect(self.update_toggle_button_text)
+        conductor_layout.addWidget(
+            self.toggle_button,
+            2,
+            0,
+            alignment=Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignTop,
         )
 
         body_row.addWidget(self.body_card, 1)
@@ -150,6 +161,11 @@ class MainWindow(QMainWindow):
         self.update_second_body_color(second_initial_value)
         self.update_second_numeric_display(second_initial_value)
 
+        self.timer = QTimer(self)
+        self.timer.setInterval(100)
+        self.timer.timeout.connect(self.on_timer_tick)
+        self.timer.start()
+
     def _create_display_panel(
         self, parent: QWidget
     ) -> tuple[QWidget, QLabel, QLabel, QLabel]:
@@ -180,6 +196,14 @@ class MainWindow(QMainWindow):
         self.second_heat_capacity_display.setText(f"{heat_capacity:.2f} J/(kg·°C)")
         self.second_temperature_slider.setValue(int(temperature))
         self.conductivity_display.setText(f"{conductivity:.2f} W/(m·K)")
+
+    def update_toggle_button_text(self, checked):
+        self.toggle_button.setText("Stop" if checked else "Start")
+
+    def on_timer_tick(self):
+        curret_temperature = self.temperature_slider.value()
+        next_temperature = min(self.temperature_slider.maximum(), curret_temperature + 1)
+        self.temperature_slider.setValue(next_temperature)
 
     def update_body_color(self, value):
         ratio = value / 200
