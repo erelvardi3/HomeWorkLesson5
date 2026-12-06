@@ -15,10 +15,17 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from Body import Body
+
 
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
+
+        self.body1 = None
+        self.body2 = None
+        self.dt = 0.01
+
         self.setWindowTitle("Main Window")
         self.resize(1000, 440)
 
@@ -200,14 +207,20 @@ class MainWindow(QMainWindow):
     def update_toggle_button_text(self, checked):
         if checked:
             self.toggle_button.setText("Stop")
+
+            self.body1 = Body(float(self.mass_display.text().split()[0]), float(self.temperature_slider.value()), float(self.heat_capacity_display.text().split()[0]))
+            self.body2 = Body(float(self.second_mass_display.text().split()[0]), float(self.second_temperature_slider.value()), float(self.second_heat_capacity_display.text().split()[0]))
+
             self.timer.start()
+
         else:
             self.toggle_button.setText("Start")
             self.timer.stop()
+            
 
     def on_timer_tick(self):
-        curret_temperature = self.temperature_slider.value()
-        next_temperature = min(self.temperature_slider.maximum(), curret_temperature + 1)
+        current_temperature = self.temperature_slider.value()
+        next_temperature = min(self.temperature_slider.maximum(), current_temperature + 1)
         self.temperature_slider.setValue(next_temperature)
 
     def update_body_color(self, value):
