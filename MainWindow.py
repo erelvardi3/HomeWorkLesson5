@@ -1,4 +1,5 @@
 import sys
+from pathlib import Path
 
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
@@ -29,26 +30,17 @@ class MainWindow(QMainWindow):
         body_row.setSpacing(0)
 
         self.body_card = QLabel("Body\n1", body_area)
+        self.body_card.setObjectName("bodyCard")
         self.body_card.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.body_card.setMinimumSize(220, 240)
         self.second_body_card = QLabel("Body\n2", body_area)
+        self.second_body_card.setObjectName("secondBodyCard")
         self.second_body_card.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.second_body_card.setMinimumSize(220, 240)
-        self.second_body_card.setStyleSheet(
-            "QLabel { border: 2px solid #555; border-radius: 6px; padding: 16px; }"
-        )
 
         conductor = QFrame(body_area)
+        conductor.setObjectName("conductor")
         conductor.setFixedSize(180, 28)
-        conductor.setStyleSheet(
-            "QFrame {"
-            " border: 2px solid #45515b;"
-            " border-radius: 6px;"
-            " background-color: qlineargradient("
-            "x1:0, y1:0, x2:0, y2:1,"
-            "stop:0 #dbe3e9, stop:0.45 #8e9ba5, stop:1 #59656f);"
-            "}"
-        )
 
         conductor_panel = QWidget(body_area)
         conductor_panel.setFixedWidth(180)
@@ -69,11 +61,9 @@ class MainWindow(QMainWindow):
         conductivity_label = QLabel("Conductivity", conductivity_panel)
         conductivity_label.setAlignment(Qt.AlignmentFlag.AlignHCenter)
         self.conductivity_display = QLabel("0.00", conductivity_panel)
+        self.conductivity_display.setObjectName("numericDisplay")
         self.conductivity_display.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.conductivity_display.setFixedSize(140, 32)
-        self.conductivity_display.setStyleSheet(
-            "QLabel { border: 1px solid #555; padding: 4px; }"
-        )
         conductivity_layout.addWidget(conductivity_label)
         conductivity_layout.addWidget(
             self.conductivity_display, alignment=Qt.AlignmentFlag.AlignHCenter
@@ -147,6 +137,8 @@ class MainWindow(QMainWindow):
         main_layout.addWidget(body_area, 1)
         main_layout.addWidget(second_temperature_panel)
         self.setCentralWidget(central_widget)
+        stylesheet_path = Path(__file__).resolve().with_name("style.qss")
+        self.setStyleSheet(stylesheet_path.read_text(encoding="utf-8"))
 
         self.set_initial_values(mass = 10.0, heat_capacity = 0.4, temperature = 0.0, conductivity = 1.0)
 
@@ -163,16 +155,15 @@ class MainWindow(QMainWindow):
     ) -> tuple[QWidget, QLabel, QLabel, QLabel]:
         panel = QWidget(parent)
         layout = QVBoxLayout(panel)
-        box_style = "QLabel { border: 1px solid #555; padding: 4px; }"
         displays = []
 
         for label_text in ("Temp", "mass", "H.Cap"):
             row = QHBoxLayout()
             display_label = QLabel(label_text, panel)
             display = QLabel("0.00", panel)
+            display.setObjectName("numericDisplay")
             display.setAlignment(Qt.AlignmentFlag.AlignCenter)
             display.setFixedSize(140, 32)
-            display.setStyleSheet(box_style)
             row.addWidget(display_label)
             row.addWidget(display)
             layout.addLayout(row)
@@ -193,10 +184,7 @@ class MainWindow(QMainWindow):
     def update_body_color(self, value):
         ratio = value / 200
         red = int(255 * ratio)
-        self.body_card.setStyleSheet(
-            f"QLabel {{ border: 2px solid #555; border-radius: 6px; "
-            f"padding: 16px; background-color: rgb({red}, 0, 0); color: #ffffff; }}"
-        )
+        self.body_card.setStyleSheet(f"background-color: rgb({red}, 0, 0);")
 
 
     def update_numeric_display(self, value):
@@ -206,10 +194,7 @@ class MainWindow(QMainWindow):
     def update_second_body_color(self, value):
         ratio = value / 200
         red = int(255 * ratio)
-        self.second_body_card.setStyleSheet(
-            f"QLabel {{ border: 2px solid #555; border-radius: 6px; "
-            f"padding: 16px; background-color: rgb({red}, 0, 0); color: #ffffff; }}"
-        )
+        self.second_body_card.setStyleSheet(f"background-color: rgb({red}, 0, 0);")
 
 
     def update_second_numeric_display(self, value):

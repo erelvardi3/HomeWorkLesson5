@@ -1,0 +1,60 @@
+QMainWindow {
+    background-color: #f2f5f8;
+}
+
+QWidget {
+    color: #263445;
+    font-family: "Segoe UI";
+    font-size: 10pt;
+}
+
+QLabel#bodyCard,
+QLabel#secondBodyCard {
+    border: 2px solid #45515b;
+    border-radius: 8px;
+    color: #ffffff;
+    padding: 16px;
+    font-size: 15pt;
+    font-weight: 600;
+}
+
+QLabel#numericDisplay {
+    background-color: #ffffff;
+    border: 1px solid #aeb8c2;
+    border-radius: 4px;
+    color: #1f2d3d;
+    padding: 4px;
+}
+
+QFrame#conductor {
+    background-color: qlineargradient(
+        x1: 0, y1: 0, x2: 0, y2: 1,
+        stop: 0 #dbe3e9, stop: 0.45 #8e9ba5, stop: 1 #59656f
+    );
+    border: 2px solid #45515b;
+    border-radius: 6px;
+}
+
+QSlider::groove:vertical {
+    background-color: #d7dfe7;
+    border-radius: 5px;
+    width: 10px;
+}
+
+QSlider::handle:vertical {
+    background-color: #2f80bd;
+    border: 2px solid #ffffff;
+    border-radius: 10px;
+    height: 20px;
+    margin: 0 -6px;
+}
+
+QSlider::add-page:vertical {
+    background-color: #d7dfe7;
+    border-radius: 5px;
+}
+
+QSlider::sub-page:vertical {
+    background-color: #2f80bd;
+    border-radius: 5px;
+}
