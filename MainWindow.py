@@ -4,6 +4,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QApplication,
     QFrame,
+    QGridLayout,
     QHBoxLayout,
     QLabel,
     QMainWindow,
@@ -49,8 +50,47 @@ class MainWindow(QMainWindow):
             "}"
         )
 
+        conductor_panel = QWidget(body_area)
+        conductor_panel.setFixedWidth(180)
+        conductor_panel.setMinimumHeight(240)
+        conductor_layout = QGridLayout(conductor_panel)
+        conductor_layout.setContentsMargins(0, 0, 0, 0)
+        conductor_layout.setSpacing(0)
+        conductor_layout.setRowMinimumHeight(0, 106)
+        conductor_layout.setRowMinimumHeight(1, 28)
+        conductor_layout.setRowMinimumHeight(2, 106)
+        conductor_layout.setRowStretch(0, 1)
+        conductor_layout.setRowStretch(2, 1)
+
+        conductivity_panel = QWidget(conductor_panel)
+        conductivity_layout = QVBoxLayout(conductivity_panel)
+        conductivity_layout.setContentsMargins(0, 0, 0, 0)
+        conductivity_layout.setSpacing(4)
+        conductivity_label = QLabel("Conductivity", conductivity_panel)
+        conductivity_label.setAlignment(Qt.AlignmentFlag.AlignHCenter)
+        self.conductivity_display = QLabel("0.00", conductivity_panel)
+        self.conductivity_display.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.conductivity_display.setFixedSize(90, 32)
+        self.conductivity_display.setStyleSheet(
+            "QLabel { border: 1px solid #555; padding: 4px; }"
+        )
+        conductivity_layout.addWidget(conductivity_label)
+        conductivity_layout.addWidget(
+            self.conductivity_display, alignment=Qt.AlignmentFlag.AlignHCenter
+        )
+
+        conductor_layout.addWidget(
+            conductivity_panel,
+            0,
+            0,
+            alignment=Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignBottom,
+        )
+        conductor_layout.addWidget(
+            conductor, 1, 0, alignment=Qt.AlignmentFlag.AlignHCenter
+        )
+
         body_row.addWidget(self.body_card, 1)
-        body_row.addWidget(conductor, alignment=Qt.AlignmentFlag.AlignVCenter)
+        body_row.addWidget(conductor_panel)
         body_row.addWidget(self.second_body_card, 1)
         body_area_layout.addLayout(body_row, 1)
 
@@ -111,6 +151,10 @@ class MainWindow(QMainWindow):
         initial_value = self.temperature_slider.value()
         self.update_body_color(initial_value)
         self.update_numeric_display(initial_value)
+
+        second_initial_value = self.second_temperature_slider.value()
+        self.update_second_body_color(second_initial_value)
+        self.update_second_numeric_display(second_initial_value)
 
     def _create_display_panel(
         self, parent: QWidget
