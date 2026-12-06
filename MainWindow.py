@@ -39,6 +39,7 @@ class MainWindow(QMainWindow):
         self.temperature_slider.setRange(0, 200)
         self.temperature_slider.setValue(0)
         self.temperature_slider.valueChanged.connect(self.update_body_color)
+        self.temperature_slider.valueChanged.connect(self.update_numeric_display)
 
         self.temperature_layout.addWidget(temperature_label)
         self.temperature_layout.addWidget(
@@ -49,7 +50,9 @@ class MainWindow(QMainWindow):
         main_layout.addWidget(body_panel, 1)
         self.setCentralWidget(central_widget)
 
-        self.update_body_color(self.temperature_slider.value())
+        initial_value = self.temperature_slider.value()
+        self.update_body_color(initial_value)
+        self.update_numeric_display(initial_value)
 
 
     def update_body_color(self, value):
@@ -61,6 +64,9 @@ class MainWindow(QMainWindow):
                     f"QLabel {{ border: 2px solid #555; border-radius: 6px; padding: 16px; background-color: rgb({red}, 0, 0); color: #ffffff; }}"
                 )
 
+
+    def update_numeric_display(self, value):
+        self.numeric_display.setText(str(value))
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
