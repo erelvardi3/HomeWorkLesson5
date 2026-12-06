@@ -1,12 +1,16 @@
+import csv
 import sys
 from pathlib import Path
 
 
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg
 from matplotlib.figure import Figure
+from PySide6.QtCore import QUrl
+from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import (
     QApplication,
     QComboBox,
+    QFileDialog,
     QHBoxLayout,
     QMainWindow,
     QPushButton,
@@ -46,6 +50,7 @@ class GraphWindow(QMainWindow):
 
         self.export_button = QPushButton("Export to csv", central_widget)
         self.export_button.setObjectName("exportCsvButton")
+        self.export_button.clicked.connect(self.export_to_csv)
 
         controls_layout.addWidget(self.body_selector)
         controls_layout.addStretch()
@@ -82,6 +87,26 @@ class GraphWindow(QMainWindow):
     def clear_plot(self):
         self.ax.clear()
         self.canvas.draw_idle()
+
+    def export_to_csv(self):
+        filename, _ = QFileDialog.getSaveFileName(
+            self, "Export CSV", "", "CSV Files (*.csv)"
+        )
+        if not filename:
+            return
+
+        if self.main_window is None:
+            return
+
+        with open(filename, "w", newline="", encoding="utf-8") as csv_file:
+            writer = csv.writer(csv_file)
+            writer.writerow(["Time", "Body 1 Temperature", "Body 2 Temperature"])
+
+            for t, temp1, temp2, in zip(self.main_window.time_list, self.main_window.body1_temperatures, self.main_window.body2_temperatures):
+                writer.writerow([t, temp1, temp2])
+
+        QDesktopServices.openUrl(QUrl.fromLocalFile(filename))
+
 
 
 if __name__ == "__main__":
