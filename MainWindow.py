@@ -23,7 +23,12 @@ class MainWindow(QMainWindow):
         super().__init__()
 
         self.graph_window = GraphWindow(self)
-        
+
+        self.counter = 0
+        self.time_list = []
+        self.body1_temperatures = []
+        self.body2_temperatures = []
+
         self.body1 = None
         self.body2 = None
         self.dt = 0.01
@@ -225,6 +230,11 @@ class MainWindow(QMainWindow):
             self.body1 = Body(float(self.mass_display.text().split()[0]), float(self.temperature_slider.value()), float(self.heat_capacity_display.text().split()[0]))
             self.body2 = Body(float(self.second_mass_display.text().split()[0]), float(self.second_temperature_slider.value()), float(self.second_heat_capacity_display.text().split()[0]))
 
+            self.counter = 0
+            self.time_list = []
+            self.body1_temperatures = []
+            self.body2_temperatures = []
+
             self.timer.start()
 
         else:
@@ -246,6 +256,10 @@ class MainWindow(QMainWindow):
 
         t1 = self.body1.add_heat(q1)
         t2 = self.body2.add_heat(q2)
+
+        self.body1_temperatures.append(t1)
+        self.body2_temperatures.append(t2)
+        self.counter += 1
 
         self.temperature_slider.setValue(int(t1))
         self.update_numeric_display(t1)
