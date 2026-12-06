@@ -8,14 +8,27 @@ class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
         self.setWindowTitle("Main Window")
-        self.resize(500, 320)
+        self.resize(500, 380)
 
         central_widget = QWidget(self)
         main_layout = QHBoxLayout(central_widget)
 
-        self.body_card = QLabel("Body\n1", central_widget)
+        body_panel = QWidget(central_widget)
+        body_layout = QVBoxLayout(body_panel)
+
+        self.body_card = QLabel("Body\n1", body_panel)
         self.body_card.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.body_card.setMinimumSize(220, 240)
+        self.numeric_display = QLabel("0", body_panel)
+        self.numeric_display.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.numeric_display.setFixedSize(80, 40)
+        self.numeric_display.setStyleSheet(
+            "QLabel { border: 1px solid #555; padding: 4px; }"
+        )
+        body_layout.addWidget(self.body_card, 1)
+        body_layout.addWidget(
+            self.numeric_display, alignment=Qt.AlignmentFlag.AlignHCenter
+        )
 
         temperature_panel = QWidget(central_widget)
         self.temperature_layout = QVBoxLayout(temperature_panel)
@@ -33,7 +46,7 @@ class MainWindow(QMainWindow):
         )
 
         main_layout.addWidget(temperature_panel)
-        main_layout.addWidget(self.body_card, 1)
+        main_layout.addWidget(body_panel, 1)
         self.setCentralWidget(central_widget)
 
         self.update_body_color(self.temperature_slider.value())
