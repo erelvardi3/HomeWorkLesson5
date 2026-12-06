@@ -19,16 +19,37 @@ class MainWindow(QMainWindow):
         self.body_card = QLabel("Body\n1", body_panel)
         self.body_card.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.body_card.setMinimumSize(220, 240)
-        self.numeric_display = QLabel("0", body_panel)
+
+        box_style = "QLabel { border: 1px solid #555; padding: 4px; }"
+
+        temperature_row = QHBoxLayout()
+        self.numeric_display = QLabel(body_panel)
         self.numeric_display.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.numeric_display.setFixedSize(80, 40)
-        self.numeric_display.setStyleSheet(
-            "QLabel { border: 1px solid #555; padding: 4px; }"
-        )
+        self.numeric_display.setFixedSize(90, 32)
+        self.numeric_display.setStyleSheet(box_style)
+        temperature_row.addWidget(QLabel("Temp", body_panel))
+        temperature_row.addWidget(self.numeric_display)
+
+        mass_row = QHBoxLayout()
+        self.mass_display = QLabel(body_panel)
+        self.mass_display.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.mass_display.setFixedSize(90, 32)
+        self.mass_display.setStyleSheet(box_style)
+        mass_row.addWidget(QLabel("Mass", body_panel))
+        mass_row.addWidget(self.mass_display)
+
+        hcap_row = QHBoxLayout()
+        self.heat_capacity_display = QLabel(body_panel)
+        self.heat_capacity_display.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.heat_capacity_display.setFixedSize(90, 32)
+        self.heat_capacity_display.setStyleSheet(box_style)
+        hcap_row.addWidget(QLabel("Heat Capacity", body_panel))
+        hcap_row.addWidget(self.heat_capacity_display)
+
         body_layout.addWidget(self.body_card, 1)
-        body_layout.addWidget(
-            self.numeric_display, alignment=Qt.AlignmentFlag.AlignHCenter
-        )
+        body_layout.addLayout(temperature_row)
+        body_layout.addLayout(mass_row)
+        body_layout.addLayout(hcap_row)
 
         temperature_panel = QWidget(central_widget)
         self.temperature_layout = QVBoxLayout(temperature_panel)
