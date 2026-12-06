@@ -162,9 +162,9 @@ class MainWindow(QMainWindow):
         self.update_second_numeric_display(second_initial_value)
 
         self.timer = QTimer(self)
-        self.timer.setInterval(100)
+        self.timer.setInterval(10)
         self.timer.timeout.connect(self.on_timer_tick)
-        self.timer.start()
+
 
     def _create_display_panel(
         self, parent: QWidget
@@ -198,7 +198,12 @@ class MainWindow(QMainWindow):
         self.conductivity_display.setText(f"{conductivity:.2f} W/(m·K)")
 
     def update_toggle_button_text(self, checked):
-        self.toggle_button.setText("Stop" if checked else "Start")
+        if checked:
+            self.toggle_button.setText("Stop")
+            self.timer.start()
+        else:
+            self.toggle_button.setText("Start")
+            self.timer.stop()
 
     def on_timer_tick(self):
         curret_temperature = self.temperature_slider.value()
